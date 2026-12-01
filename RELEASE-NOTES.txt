@@ -1,3 +1,4 @@
+v10.8.141 (2026-12-01): تقرير سد الفجوات: @page margin 0 لإخفاء ترويسة/تذييل المتصفح (العنوان والتاريخ والرابط) مع هوامش بديلة متكررة
 v10.8.140 (2026-12-01): تبويب مستقل «تقرير سد الفجوات» (gaps.html) ضمن «إدارة» بهوية تقرير الوثائق والمصادر؛ منطق مشترك في gap-core.js؛ أُزيل التقرير من صفحة المصادر
 v10.8.139 (2026-12-01): ترويسة المنصة: حذف اللون البنفسجي/الوردي من تدرّج الترويسة (phase.css + index.html)
 v10.8.138 (2026-12-01): supervisor report (per domain, PDF/Word, real live status, no deadlines/interaction); 11 overrides removed; ok relabelled 'source linked'
