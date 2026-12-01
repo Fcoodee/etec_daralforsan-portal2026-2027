@@ -1,3 +1,4 @@
+v10.8.137 (2026-12-01): gap plan reflects real record state: stage (review/blank/returned) + source + documented gaps; 8 records restored with accurate reasons; 9 new/adjusted reasons; clean count shown; automatic consistency check
 v10.8.136 (2026-12-01): gap plan: removed stale 'no source' reason from 8 records whose sources were added (102→94 records needing action)
 v10.8.135 (2026-12-01): documents/sources report: reason 'هـ' reworded to «وثيقة تحتاج إلى تتبع»
 v10.8.134 (2026-12-01): timeline: 30 Nov entry (self-evaluation operations, four domains) with department identity and glowing 'under audit' badge
