@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-lang-default="both" style="color-scheme:light">
 <head>
-<link rel="icon" href="favicon.ico?v=10.8.133" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=10.8.133">
-<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=10.8.133">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=10.8.133">
+<link rel="icon" href="favicon.ico?v=10.8.134" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=10.8.134">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=10.8.134">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=10.8.134">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<script src="shield.js?v=10.8.133"></script>
-<script src="fx.js?v=10.8.133"></script>
+<script src="shield.js?v=10.8.134"></script>
+<script src="fx.js?v=10.8.134"></script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#123a63">
 <title>منصة الاعتماد نحو التميز — الدبلوما الأمريكية (بنين) — مدارس دار الفرسان</title>
-<script src="page-gate.js?v=10.8.133" data-lazy="1"></script>
-<link rel="stylesheet" href="fonts.css?v=10.8.133">
+<script src="page-gate.js?v=10.8.134" data-lazy="1"></script>
+<link rel="stylesheet" href="fonts.css?v=10.8.134">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<script src="portal-meta.js?v=10.8.133"></script>
-<script src="portal-config.js?v=10.8.133"></script>
+<script src="portal-meta.js?v=10.8.134"></script>
+<script src="portal-config.js?v=10.8.134"></script>
 <style>
 :root{--navy:#123a63;--blue:#1f78c1;--purple:#6a2c91;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f4f6fb}
 *{box-sizing:border-box}
@@ -134,6 +134,16 @@ html[data-lang=en] .qt{border-inline-start-width:4px}
 .wipc .fact:nth-child(2)::after{animation-delay:.5s}.wipc .fact:nth-child(3)::after{animation-delay:1s}.wipc .fact:nth-child(4)::after{animation-delay:1.5s}
 @keyframes wipSheen{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
 @media (prefers-reduced-motion:reduce){.tl li.wip::before,.tl li.wip .t,.wipc .fact::after{animation:none}}
+/* v10.8.134: مدخل «قيد التدقيق» بالهوية البصرية للقسم (تدرّج الأزرق/البنفسجي) مع إشارة مضيئة نابضة */
+.tl li.audit::before{border:4px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--blue),var(--purple)) border-box;animation:audGlow 2s ease-in-out infinite}
+.tl li.audit .d{background:linear-gradient(90deg,var(--blue),var(--purple));color:#fff;border-color:transparent}
+.tl li.audit .t{background:linear-gradient(180deg,#f6f3fb,#f1f5fd);border:1px solid #d9d2ec;border-inline-start:5px solid var(--purple);border-radius:12px;padding:8px 12px;margin-top:4px;font-weight:800}
+.aud-b{display:inline-flex;align-items:center;gap:7px;margin-inline-start:8px;padding:2px 11px;border-radius:999px;background:#fff;border:1px solid var(--purple);color:var(--purple);font-size:.85em;font-weight:900;white-space:nowrap;vertical-align:middle;box-shadow:0 0 10px rgba(106,44,145,.28);animation:audGlow 2s ease-in-out infinite}
+.aud-b i{width:9px;height:9px;border-radius:50%;background:var(--purple);box-shadow:0 0 0 0 rgba(106,44,145,.65);animation:audDot 1.4s ease-out infinite}
+@keyframes audGlow{0%,100%{box-shadow:0 0 6px rgba(106,44,145,.20)}50%{box-shadow:0 0 16px rgba(0,160,192,.55)}}
+@keyframes audDot{0%{box-shadow:0 0 0 0 rgba(106,44,145,.65)}100%{box-shadow:0 0 0 10px rgba(106,44,145,0)}}
+@media (prefers-reduced-motion:reduce){.tl li.audit::before,.aud-b,.aud-b i{animation:none}}
+@media print{.tl li.audit .d{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media print{.dp-ref,.wipc .fact b{background:none;-webkit-text-fill-color:currentColor;color:var(--blue)}.wipc .fact::after{display:none}}
 </style>
 <style>@page{margin:0}@media print{html{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{padding:10mm 11mm!important;box-decoration-break:clone}}</style>
@@ -184,6 +194,7 @@ html[data-lang=en] .qt{border-inline-start-width:4px}
           <li class="etec"><span class="d">24 نوفمبر 2026</span><p class="t"><span class="lg-ar">نجاح تجربة اختبار جاهزية الوثائق: تحقيق نسبة إنجاز <bdi dir="ltr">94.23%</bdi></span><span class="lg-en">Successful document-readiness test: completion rate of <bdi dir="ltr">94.23%</bdi> achieved</span></p></li>
       <li class="wip"><span class="d">26 نوفمبر 2026</span><p class="t dp-ref"><span class="lg-ar">نسبة الإنجاز الكلي للمرحلة الابتدائية: <bdi dir="ltr">94.71%</bdi></span><span class="lg-en">Overall completion rate, primary stage: <bdi dir="ltr">94.71%</bdi></span></p></li>
       <li class="wip"><span class="d">27 نوفمبر 2026</span><p class="t dp-ref"><span class="lg-ar">نسبة الإنجاز الكلي للمرحلة الابتدائية: <bdi dir="ltr">95.55%</bdi></span><span class="lg-en">Overall completion rate, primary stage: <bdi dir="ltr">95.55%</bdi></span></p></li>
+      <li class="audit"><span class="d">30 نوفمبر 2026</span><p class="t"><span class="lg-ar">عمليات التقويم الذاتي (وثائق - سجلات - شواهد) · المجالات الأربعة <span class="aud-b"><i></i>قيد التدقيق ...</span></span><span class="lg-en">Self-evaluation operations (documents - records - evidence) · the four domains <span class="aud-b"><i></i>Under audit ...</span></span></p></li>
     </ol>
     </details>
   </section>
@@ -246,8 +257,8 @@ html[data-lang=en] .qt{border-inline-start-width:4px}
   });
 })();
 </script>
-<script src="lang.js?v=10.8.133"></script>
-<script src="legal-notice.js?v=10.8.133"></script>
+<script src="lang.js?v=10.8.134"></script>
+<script src="legal-notice.js?v=10.8.134"></script>
 <script>
 /* خط زمني مطوي: العنوان يعرض آخر محطة؛ يُفتح تلقائياً عند الطباعة */
 (function(){var o=document.getElementById("tlO"),S=document.getElementById("tlS"),D=document.getElementById("tlD");if(!o||!S||!D)return;
