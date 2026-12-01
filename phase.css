@@ -13,7 +13,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{ou
 .ph-conn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:2px 6px 2px 12px;font-size:11px;font-weight:700}
 .ph-conn.ok{background:rgba(52,211,153,.18);color:#6ee7b7}.ph-conn.off{background:rgba(251,191,36,.18);color:#fcd34d}.ph-conn.load{background:rgba(148,163,184,.25);color:#e2e8f0}
 .ph-ref{font:inherit;font-size:11px;font-weight:700;border:0;border-radius:999px;background:rgba(255,255,255,.15);color:#fff;padding:1px 10px;cursor:pointer}
-.ph-head{position:relative;overflow:hidden;text-align:center;color:#fff;border-bottom:0;padding:16px 16px 20px;background:linear-gradient(120deg,rgba(18,58,99,.90) 0%,rgba(42,58,140,.84) 48%,rgba(91,42,134,.90) 100%),url(hero-bg.jpg) center 38%/cover no-repeat,#123a63}
+.ph-head{position:relative;overflow:hidden;text-align:center;color:#fff;border-bottom:0;padding:16px 16px 20px;background:linear-gradient(120deg,rgba(18,58,99,.90) 0%,rgba(24,90,150,.80) 55%,rgba(31,120,193,.70) 100%),url(hero-bg.jpg) center 38%/cover no-repeat,#123a63}
 .ph-head::before,.ph-head::after{content:"";position:absolute;border:30px solid rgba(255,255,255,.07);transform:rotate(45deg);border-radius:30px;pointer-events:none}
 .ph-head::before{width:300px;height:300px;inset-inline-end:-110px;top:-170px}
 .ph-head::after{width:230px;height:230px;inset-inline-start:-90px;bottom:-150px;border-color:rgba(130,170,255,.10)}
