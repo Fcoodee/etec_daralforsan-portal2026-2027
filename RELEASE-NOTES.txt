@@ -1,3 +1,4 @@
+v10.8.135 (2026-12-01): documents/sources report: reason 'هـ' reworded to «وثيقة تحتاج إلى تتبع»
 v10.8.134 (2026-12-01): timeline: 30 Nov entry (self-evaluation operations, four domains) with department identity and glowing 'under audit' badge
 v10.8.133 (2026-11-27): timeline: 27 Nov entry, primary-stage overall completion 95.55%
 v10.8.132 (2026-11-27): sign-in button: Arabic and English labels centered
