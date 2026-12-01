@@ -238,6 +238,7 @@
     /* قسم «إدارة» (مدير النظام وحده، مطويّ افتراضياً): بقية الأدوات */
     var tools = [
       ["sources.html", "fa-folder-open", "الوثائق والمصادر"],
+      ["gaps.html", "fa-clipboard-list", "تقرير سد الفجوات"],
       ["report.html", "fa-file-image", "إصدار تقرير الشواهد"]
     ];
     var pvOn = /[?&]preview=visitor/.test(location.search), pq = pvOn ? "?preview=visitor" : "";

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" style="color-scheme:light">
+<head>
+<link rel="icon" href="favicon.ico?v=10.8.140" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=10.8.140">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=10.8.140">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=10.8.140">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<script src="shield.js?v=10.8.140"></script>
+<script src="fx.js?v=10.8.140"></script>
+<script src="page-gate.js?v=10.8.140" data-always="1" data-detach="0" data-title="المنصة مغلقة حالياً" data-msg="الدخول متاح لمدير النظام فقط في هذه المرحلة. أدخل بيانات دخول مدير النظام."></script>
+<script src="admin-only.js?v=10.8.140"></script>
+<meta name="robots" content="noindex,nofollow">
+<title>تقرير سد الفجوات — مدارس دار الفرسان</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="phase.css?v=10.8.140">
+<script>/* حارس الإصدار: إن كانت الصفحة محفوظة قديمة في المتصفح تُعاد من الخادم مرة واحدة */
+(function(){try{var m=document.querySelector('script[src*="portal-meta.js"]');var cur=m&&(m.getAttribute("src").match(/v=([\d.]+)/)||[])[1];if(!cur)return;
+fetch(location.pathname+"?_cb="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var n=(t.match(/portal-meta\.js\?v=([\d.]+)/)||[])[1];
+if(n&&n!==cur&&sessionStorage.getItem("etec.rf")!==n){sessionStorage.setItem("etec.rf",n);var u=new URL(location.href);u.searchParams.set("_r",Date.now());location.replace(u.toString());}}).catch(function(){});}catch(e){}})();
+</script>
+<script src="portal-meta.js?v=10.8.140"></script>
+<script src="portal-role.js?v=10.8.140"></script>
+<style>
+.gp-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.gp-bar select{font:700 13px Tajawal,Tahoma,Arial,sans-serif;padding:7px 10px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a;min-width:240px}
+.gp-msg{font-size:12.5px;font-weight:700;color:#b45309}.gp-note{font-size:12.5px;color:#475569;line-height:1.8;background:#f0f7f7;border:1px solid #cfe6e6;border-inline-start:5px solid #006666;border-radius:10px;padding:8px 12px;margin:0 0 10px}
+.sr-prov{margin:0 0 8px;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:600;border:1px solid}.sr-prov.ok{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}.sr-prov.old{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.sr-prov button{margin-inline-start:8px;font:700 12px Tajawal,Tahoma,Arial,sans-serif;padding:2px 12px;border-radius:999px;border:1px solid currentColor;background:#fff;color:inherit;cursor:pointer}
+#gpFrame{width:100%;height:78vh;min-height:520px;border:1px solid #dbe3ee;border-radius:12px;background:#fff;display:block}#gpEmpty{padding:26px 14px;text-align:center;color:#475569;font-weight:700;border:2px dashed #cbd5e1;border-radius:12px;background:#f8fafc}
+</style>
+</head>
+<body>
+<div id="chrome"></div>
+<main class="ph-main">
+  <h1 class="ph-h1">تقرير سد الفجوات</h1>
+  <p class="ph-lead">تقرير لكل مجال يُسلَّم للمشرف وفريقه: حالة كل سجل وأسبابها والتنويه (ما يغطيه المصدر والمطلوب)، من حالة السجلات الحيّة في Drive. بلا مواعيد ولا تكليفات.</p>
+  <div class="gp-note">تقرير داخلي لتتبّع العمل، وليس حكمًا أو اعتمادًا من هيئة تقويم التعليم والتدريب. أسباب الفجوات ونصوص «المطلوب» صيغت بمساعدة الذكاء الاصطناعي ويراجعها مدير النظام. لا يتضمن بيانات طلاب.</div>
+  <div id="prov" class="sr-prov old" role="status" aria-live="polite"></div>
+  <div class="gp-bar ad-only"><label for="svD"><b>المجال:</b></label> <select id="svD" aria-label="المجال"></select> <button type="button" class="ph-btn" id="svPdf"><i class="fa-solid fa-file-pdf"></i> PDF / طباعة</button> <button type="button" class="ph-btn" id="svDoc"><i class="fa-solid fa-file-word"></i> Word (نصي بلا شعارات)</button> <small id="svMsg" class="gp-msg" role="status"></small></div>
+  <div id="gpEmpty" hidden></div>
+  <iframe id="gpFrame" title="معاينة تقرير سد الفجوات" hidden></iframe>
+</main>
+<script src="portal-config.js?v=10.8.140"></script>
+<script src="portal-names.js?v=10.8.140"></script>
+<script src="phase-data.js?v=10.8.140"></script>
+<script src="record-sources.js?v=10.8.140"></script>
+<script src="record-reasons.js?v=10.8.140"></script>
+<script src="phase-core.js?v=10.8.140"></script>
+<script src="gap-core.js?v=10.8.140"></script>
+<script>
+(function () {
+  "use strict";
+  var P = window.PHC, E = P.esc, GC = window.GapCore;
+  P.chrome("gaps.html");
+  var sel = document.getElementById("svD"), msg = document.getElementById("svMsg"), fr = document.getElementById("gpFrame"), em = document.getElementById("gpEmpty");
+  [1, 2, 3, 4].forEach(function (d) { sel.insertAdjacentHTML("beforeend", '<option value="' + d + '">' + E(P.DN[d]) + " · " + E((P.PH.teams[d] || {}).sup || "") + "</option>"); });
+  function prov() {
+    var el = document.getElementById("prov"), st = P.ST || {}, snap = (window.ETEC_SNAPSHOT || {}).asof || "", live = !!st.live, g = st.gen || st.asof || "";
+    el.className = "sr-prov " + (live ? "ok" : "old");
+    el.innerHTML = (live ? "<b>حالة السجلات حيّة</b> · آخر مزامنة: " + E(g || "—") : "<b>تنبيه:</b> حالة السجلات غير محمّلة حيًّا" + (st.loading ? " — جارٍ التحديث…" : st.failed ? " — تعذّر الاتصال" : "") + " · لا يُنشأ التقرير من لقطة قديمة") + ' <button type="button" id="provB">تحديث الحالة الآن</button>';
+    document.getElementById("provB").onclick = function () { P.load(true); };
+  }
+  function show() {
+    prov(); GC.build();
+    var d = +sel.value, html = GC.svBuild(d, false);
+    if (!html) { fr.hidden = true; em.hidden = false; em.textContent = "الحالة الحيّة غير محمّلة؛ اضغط «تحديث الحالة الآن» لتظهر معاينة التقرير. لا يُنشأ التقرير من لقطة قديمة حتى يعكس الواقع."; return; }
+    em.hidden = true; fr.hidden = false; fr.srcdoc = html;
+  }
+  function run(kind) {
+    GC.build(); var d = +sel.value, html = GC.svBuild(d, kind === "doc");
+    if (!html) { msg.textContent = "الحالة الحيّة غير محمّلة؛ اضغط «تحديث الحالة الآن» ثم أعد التصدير."; return; }
+    msg.textContent = "";
+    if (kind === "doc") { var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + html], { type: "application/msword" })); a.download = "تقرير_سد_الفجوات_" + P.DN[d] + "_" + new Date().toISOString().slice(0, 10) + ".doc"; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); return; }
+    var f = document.createElement("iframe"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0"; f.onload = function () { setTimeout(function () { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) {} setTimeout(function () { f.remove(); }, 4000); }, 500); }; f.srcdoc = html; document.body.appendChild(f);
+  }
+  document.getElementById("svPdf").addEventListener("click", function () { run("pdf"); });
+  document.getElementById("svDoc").addEventListener("click", function () { run("doc"); });
+  sel.addEventListener("change", show);
+  P.onStatus(show);
+  P.load(false);
+  show();
+})();
+</script>
+<script src="lang.js?v=10.8.140"></script>
+<script src="legal-notice.js?v=10.8.140"></script>
+</body>
+</html>
