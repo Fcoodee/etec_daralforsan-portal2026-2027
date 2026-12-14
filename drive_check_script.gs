@@ -48,7 +48,7 @@ var ACCEPT_DOC_EXT = ["docx"]; // سياسة المسار الدولي: Word ف�
 var COUNT_DOC_EXT  = ["docx", "pdf"]; // الصيغ التي تُحتسب «معبّأة/معتمدة» عند الفحص؛ الرفع من البطاقة يبقى docx فقط (ACCEPT_DOC_EXT). PDF = النسخة المعتمدة للعرض ولا قالب PDF فارغ يُقارَن به
 var REPORT_FOLDER  = "تقرير الشواهد";      // داخل كل مؤشر
 var PHOTOS_FOLDER  = "صور";                // داخل «تقرير الشواهد»: الصور ولقطات الوثائق (ست على الأقل)
-var SCRIPT_VERSION = "v9.11.2";       // يظهر في ناتج JSON ليُطابَق مع إصدار الموقع
+var SCRIPT_VERSION = "v9.12.0";       // يظهر في ناتج JSON ليُطابَق مع إصدار الموقع
 var CACHE_KEY      = "evidence_status_v6";
 var CACHE_SECONDS  = 21600;
 var TIME_LIMIT_MS  = 5 * 60 * 1000;
@@ -5355,7 +5355,7 @@ function installTrigger() {
 }
 
 /* ========== 4) واجهة الويب ========== */
-function doGet(e) {
+function doGet_(e) {
   var p = (e && e.parameter) || {}, json = null, src = "";
   if (p.refresh === "1") {                       // تحديث يدوي عاجل: وحده يحسب (80–90 ث)
     try { json = refreshStatus(); src = "live"; }
@@ -5373,6 +5373,42 @@ function doGet(e) {
     return ContentService.createTextOutput(p.callback + "(" + json + ");").setMimeType(ContentService.MimeType.JAVASCRIPT);
   }
   return ContentService.createTextOutput(json).setMimeType(ContentService.MimeType.JSON);
+}
+
+/* ========== سجل الطلبات (v9.12.0) ==========
+   يسجّل كل طلب يصل إلى رابط التطبيق في ورقة «سجل_الطلبات»: التاريخ والوقت (توقيت الرياض)، نوع الطلب (GET/POST)، الإجراء،
+   الدور المُدّعى في الطلب، رمز المؤشر، النتيجة (نجاح/فشل) وملاحظة قصيرة للفشل.
+   حدود صريحة: الرابط عام، فلا يرى السكربت بريد الزائر ولا عنوان IP؛ والدور المُدّعى معلومة يرسلها المتصفح وليست هوية موثّقة.
+   لا يُسجَّل أي رمز أو محتوى ملف أو اسم مستخدم. فشل التسجيل لا يُفشل الطلب. لإيقافه: خاصية السكربت LOG_REQUESTS = off. */
+var REQ_LOG_SHEET = "سجل_الطلبات", REQ_LOG_HEAD = ["التاريخ", "الوقت", "النوع", "الإجراء", "الدور المُدّعى", "رمز المؤشر", "النتيجة", "ملاحظة"], REQ_LOG_MAX = 20000;
+function logReq_(kind, action, role, code, ok, note) {
+  try {
+    if (PropertiesService.getScriptProperties().getProperty("LOG_REQUESTS") === "off") return;
+    var ss = sheet_(), sh = ss.getSheetByName(REQ_LOG_SHEET), now = new Date();
+    if (!sh) {
+      sh = ss.insertSheet(REQ_LOG_SHEET); sh.setRightToLeft(true);
+      sh.appendRow(REQ_LOG_HEAD); sh.setFrozenRows(1); sh.getRange(1, 1, 1, REQ_LOG_HEAD.length).setFontWeight("bold");
+    }
+    var cl = function (x, n) { return String(x == null ? "" : x).replace(/[\r\n=+@]/g, " ").slice(0, n); }; /* لا صيغ ولا أسطر */
+    sh.appendRow([Utilities.formatDate(now, "Asia/Riyadh", "yyyy-MM-dd"), Utilities.formatDate(now, "Asia/Riyadh", "HH:mm:ss"), kind, cl(action, 40), cl(role, 20), cl(code, 20), ok ? "نجاح" : "فشل", cl(note, 120)]);
+    var n = sh.getLastRow();
+    if (n > REQ_LOG_MAX) sh.deleteRows(2, 5000); /* يُحذف الأقدم عند تجاوز الحد */
+  } catch (e) { Logger.log("تعذّر تسجيل الطلب: " + e.message); }
+}
+function doGet(e) {
+  var p = (e && e.parameter) || {}, act = p.refresh === "1" ? "refresh" : "status";
+  try { var out = doGet_(e); logReq_("GET", act, "", "", true, ""); return out; }
+  catch (err) { logReq_("GET", act, "", "", false, err && err.message); throw err; }
+}
+function doPost(e) {
+  var req = {}; try { req = JSON.parse((e && e.postData && e.postData.contents) || "{}") || {}; } catch (x) {}
+  var out, ok = false, note = "";
+  try {
+    out = doPost_(e);
+    try { var r = JSON.parse(out.getContent()); ok = !!r.ok; note = ok ? "" : (r.error || ""); } catch (x2) { ok = true; }
+    return out;
+  } catch (err) { note = err && err.message; throw err; }
+  finally { logReq_("POST", req.action || "(غير محدد)", req.role, req.code, ok, note); }
 }
 
 /* ========== 3) الرفع الآلي والمسودة المركزية (v9.2.0) ==========
@@ -5395,7 +5431,7 @@ function upName_(code, name) {
   if ((String(name || "").indexOf(pre) !== 0 && String(name || "").indexOf(pre0) !== 0) || !m) return null; /* يُقبل الاسم القديم «تقرير الشواهد» للتوافق */
   var n = parseInt(m[1], 10); return n >= 0 && n <= UP_MAX_PHOTOS ? n : null;
 }
-function doPost(e) {
+function doPost_(e) {
   var req;
   try { req = JSON.parse((e && e.postData && e.postData.contents) || "{}"); } catch (x) { return upJson_({ ok: false, error: "طلب غير صالح" }); }
   var tk = upTokenOk_(req.token);
