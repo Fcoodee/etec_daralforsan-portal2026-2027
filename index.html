@@ -237,7 +237,7 @@ html[data-lang=en] .qt{border-inline-start-width:4px}
       a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.setAttribute("tabindex", "-1"); a.setAttribute("role", "button"); a.classList.add("off");
       a.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); });
       var n = document.createElement("p"); n.className = "pv-off"; n.setAttribute("role", "status");
-      n.innerHTML = '<i class="fa-solid fa-lock"></i> <span class="lg-ar">إتاحة الدخول كـ زائر مغلقة مؤقتاً ..</span><span class="lg-en" dir="ltr">Visitor access is temporarily closed ..</span>';
+      n.innerHTML = '<i class="fa-solid fa-lock"></i> <span class="lg-ar">الدخول كـ زائر مغلق مؤقتًا. للتواصل لإتاحة الوصول: مهندس بيانات النظام حاليًا.</span><span class="lg-en" dir="ltr">Visitor access is temporarily closed. To request access, please contact the system data engineer for now.</span>';
       a.insertAdjacentElement("afterend", n);
     }
   }
